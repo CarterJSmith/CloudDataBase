@@ -1,0 +1,81 @@
+{
+    "Table": {
+        "AttributeDefinitions": [
+            {
+                "AttributeName": "createdAt",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "orderNum",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "phoneNumber",
+                "AttributeType": "S"
+            }
+        ],
+        "TableName": "orders-core",
+        "KeySchema": [
+            {
+                "AttributeName": "phoneNumber",
+                "KeyType": "HASH"
+            },
+            {
+                "AttributeName": "createdAt",
+                "KeyType": "RANGE"
+            }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-03-27T01:54:31.831000+00:00",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 0,
+            "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 3542,
+        "ItemCount": 22,
+        "TableArn": "arn:aws:dynamodb:us-west-2:583164064025:table/orders-core",
+        "TableId": "cf509a09-cec1-49b2-a844-dc3601f32648",
+        "BillingModeSummary": {
+            "BillingMode": "PAY_PER_REQUEST",
+            "LastUpdateToPayPerRequestDateTime": "2026-03-27T01:54:31.831000+00:00"
+        },
+        "GlobalSecondaryIndexes": [
+            {
+                "IndexName": "OrderLookup",
+                "KeySchema": [
+                    {
+                        "AttributeName": "orderNum",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "Projection": {
+                    "ProjectionType": "ALL"
+                },
+                "IndexStatus": "ACTIVE",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 0,
+                    "WriteCapacityUnits": 0
+                },
+                "IndexSizeBytes": 3542,
+                "ItemCount": 22,
+                "IndexArn": "arn:aws:dynamodb:us-west-2:583164064025:table/orders-core/index/OrderLookup",
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 12000,
+                    "WriteUnitsPerSecond": 4000,
+                    "Status": "ACTIVE"
+                }
+            }
+        ],
+        "TableClassSummary": {
+            "TableClass": "STANDARD"
+        },
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+            "ReadUnitsPerSecond": 12000,
+            "WriteUnitsPerSecond": 4000,
+            "Status": "ACTIVE"
+        }
+    }
+}

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cantina Moderno | The Culinary Stage</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="styles.css" />
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'plus-jakarta-sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'noto-serif': ['"Noto Serif"', 'serif'],
+                    },
+                    colors: {
+                        "brand-orange": "#ff8f6f",
+                        "brand-green": "#b9f474",
+                        "surface-dark": "#121212",
+                        "surface-darker": "#0a0a0a",
+                        "surface-light": "#1e1e1e",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-darker text-white font-plus-jakarta-sans min-h-screen flex flex-col selection:bg-brand-orange selection:text-surface-darker">
+
+    <header class="sticky top-0 z-50 bg-surface-darker/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <a href="#" onclick="switchView('home')" class="text-brand-orange font-black italic text-2xl tracking-tighter hover:text-white transition-colors cursor-pointer">
+                    Cantina Moderno
+                </a>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-6 text-sm font-bold tracking-widest uppercase text-white/70">
+                    <a href="#" onclick="switchView('home')" class="hover:text-brand-orange transition-colors">Home</a>
+                    <a href="#" onclick="switchView('menu')" class="hover:text-brand-orange transition-colors">Menu</a>
+                    <a href="#" onclick="switchView('locations')" class="hover:text-brand-orange transition-colors">Location</a>
+                </nav>
+                <button onclick="switchView('menu')" class="md:hidden text-white/70 hover:text-brand-orange transition-colors mr-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <button onclick="toggleMobileCart()" class="relative p-2 text-white/70 hover:text-brand-orange transition-colors">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span id="mobile-cart-badge" class="absolute top-0 right-0 bg-brand-orange text-surface-darker text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex flex-col gap-8">
+        
+        <div id="home-view" class="w-full transition-opacity duration-300">
+            <div class="relative w-full h-[60vh] md:h-[70vh] rounded-3xl overflow-hidden mb-16 border border-white/10">
+                <img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?auto=format&fit=crop&q=80&w=1920&h=1080" alt="Restaurant Interior" class="absolute inset-0 w-full h-full object-cover opacity-50">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-darker via-surface-darker/40 to-transparent"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10">
+                    <h2 class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-4">Welcome to</h2>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-noto-serif italic font-bold mb-6 text-white drop-shadow-lg">The Culinary Stage</h1>
+                    <p class="text-lg md:text-xl text-white/80 max-w-2xl mb-10 font-plus-jakarta-sans drop-shadow leading-relaxed">Experience the alchemy of modern Mexican cuisine. Every plate is a stage, every bite is a performance.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="switchView('menu')" class="bg-brand-orange text-surface-darker font-bold py-4 px-10 rounded-lg uppercase tracking-widest text-sm hover:bg-white transition-colors">
+                            Order Now
+                        </button>
+                        <button onclick="switchView('locations')" class="bg-surface-light border border-white/20 text-white font-bold py-4 px-10 rounded-lg uppercase tracking-widest text-sm hover:bg-white/10 transition-colors">
+                            Visit Us
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center px-4 md:px-8 mb-16">
+                <div class="space-y-6">
+                    <h3 class="text-brand-green font-bold uppercase tracking-widest text-xs">Our Philosophy</h3>
+                    <h2 class="text-3xl md:text-4xl font-noto-serif italic font-bold">Tradition meets innovation.</h2>
+                    <p class="text-white/60 leading-relaxed">
+                        At Cantina Moderno, we respect the ancient culinary traditions of Mexico while embracing modern gastronomic techniques. 
+                        We source our ingredients locally and from artisanal producers in Oaxaca and Jalisco.
+                    </p>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-white/10 h-64 md:h-80 relative">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&q=80&w=800&h=600" alt="Culinary Preparation" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-view" class="hidden flex-grow flex flex-col md:flex-row gap-8 w-full transition-opacity duration-300">
+            <div class="flex-grow md:w-2/3">
+                <div class="mb-8">
+                    <h1 class="text-4xl md:text-5xl font-noto-serif italic font-bold mb-4">Menu</h1>
+                    <p class="text-white/50 max-w-xl leading-relaxed">Select your performance. Hand-crafted dishes ready for pickup or delivery.</p>
+                </div>
+                <div id="menu-container" class="space-y-12"></div>
+            </div>
+
+            <div class="w-full md:w-1/3 md:sticky md:top-28 h-fit">
+                <div id="cart-container" class="bg-surface-light border border-white/10 rounded-2xl p-6 flex flex-col h-full max-h-[calc(100vh-120px)]">
+                    <h2 class="text-brand-green font-bold uppercase tracking-widest text-sm mb-6 flex items-center justify-between">
+                        <span>Your Order</span>
+                        <span id="cart-item-count" class="bg-white/10 text-white px-2 py-1 rounded-md text-xs">0 Items</span>
+                    </h2>
+                    
+                    <div class="flex-grow overflow-y-auto mb-6 min-h-[150px] pr-2">
+                        <div id="cart-empty-state" class="h-full flex flex-col items-center justify-center text-white/30 space-y-2 py-10">
+                            <span class="material-symbols-outlined text-4xl">restaurant</span>
+                            <p class="text-sm">Your stage is empty.</p>
+                        </div>
+                        
+                        <div id="cart-items" class="space-y-4 hidden"></div>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-4 space-y-3">
+                        <div class="flex justify-between text-sm text-white/60">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-white/60">
+                            <span>Tax (8.5%)</span>
+                            <span id="cart-tax">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold mt-2 pt-2 border-t border-white/10">
+                            <span>Total</span>
+                            <span id="cart-total" class="text-brand-orange">$0.00</span>
+                        </div>
+                        <button id="checkout-btn" onclick="switchView('checkout')" disabled class="w-full mt-4 bg-brand-orange text-surface-darker font-bold py-3 px-4 rounded-lg uppercase tracking-wider text-sm hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="locations-view" class="hidden w-full transition-opacity duration-300">
+            <div class="mb-12 text-center">
+                <h1 class="text-4xl md:text-5xl font-noto-serif italic font-bold mb-4">Visit The Stage</h1>
+                <p class="text-white/50 max-w-xl mx-auto leading-relaxed">Join us in person for the full Cantina Moderno experience.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+                <div class="bg-surface-light border border-white/10 rounded-3xl p-8 md:p-12 flex flex-col justify-center space-y-10">
+                    <div>
+                        <div class="flex items-center space-x-3 text-brand-orange mb-4">
+                            <span class="material-symbols-outlined">location_on</span>
+                            <h2 class="font-bold uppercase tracking-widest text-sm">Location</h2>
+                        </div>
+                        <p class="text-lg text-white/90">
+                            123 Culinary Blvd<br>
+                            Arts District<br>
+                            Metropolis, NY 10001
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center space-x-3 text-brand-orange mb-4">
+                            <span class="material-symbols-outlined">schedule</span>
+                            <h2 class="font-bold uppercase tracking-widest text-sm">Hours</h2>
+                        </div>
+                        <ul class="space-y-3 text-white/70 w-full max-w-sm">
+                            <li class="flex justify-between border-b border-white/5 pb-2"><span>Mon - Thu</span><span>5:00 PM - 10:00 PM</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-2"><span>Fri - Sat</span><span>5:00 PM - 11:30 PM</span></li>
+                            <li class="flex justify-between pb-2"><span>Sunday</span><span class="text-brand-orange">Closed</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center space-x-3 text-brand-orange mb-4">
+                            <span class="material-symbols-outlined">call</span>
+                            <h2 class="font-bold uppercase tracking-widest text-sm">Contact</h2>
+                        </div>
+                        <p class="text-white/70">
+                            (555) 123-4567<br>
+                            reservations@cantinamoderno.com
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden border border-white/10 h-[400px] lg:h-auto relative">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800&h=800" alt="Restaurant Location" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-surface-darker/20"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkout-view" class="hidden flex-grow flex flex-col lg:flex-row gap-12 w-full transition-opacity duration-300">
+            <div class="flex-grow lg:w-2/3 space-y-8">
+                <div>
+                    <button onclick="switchView('menu')" class="flex items-center text-sm text-white/50 hover:text-brand-orange transition-colors mb-6">
+                        <span class="material-symbols-outlined text-sm mr-1">arrow_back</span> Back to Menu
+                    </button>
+                    <h1 class="text-3xl font-noto-serif italic font-bold">Secure Checkout</h1>
+                </div>
+
+                <form id="checkout-form" class="space-y-8" onsubmit="handleCheckoutSubmit(event)">
+                    <section class="bg-surface-light border border-white/10 rounded-2xl p-6">
+                        <h2 class="text-brand-green font-bold uppercase tracking-widest text-sm mb-6">Contact Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60 uppercase tracking-wider">First Name</label>
+                                <input required type="text" name="firstName" class="w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors" placeholder="Jane">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60 uppercase tracking-wider">Last Name</label>
+                                <input required type="text" name="lastName" class="w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors" placeholder="Doe">
+                            </div>
+                            <div class="space-y-1 md:col-span-2">
+                                <label class="text-xs text-white/60 uppercase tracking-wider">Email</label>
+                                <input required type="email" name="email" class="w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors" placeholder="jane@example.com">
+                            </div>
+                            <div class="space-y-1 md:col-span-2">
+                                <label class="text-xs text-white/60 uppercase tracking-wider">Phone</label>
+                                <input required type="tel" name="phone" class="w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors" placeholder="(555) 123-4567">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="bg-surface-light border border-white/10 rounded-2xl p-6">
+                        <h2 class="text-brand-green font-bold uppercase tracking-widest text-sm mb-6">Order Method</h2>
+                        <div class="flex space-x-4">
+                            <label class="flex-1 relative">
+                                <input type="radio" name="fulfillment" value="pickup" checked class="peer sr-only">
+                                <div class="cursor-pointer p-4 border border-white/20 rounded-lg text-center peer-checked:border-brand-orange peer-checked:bg-brand-orange/10 transition-all">
+                                    <span class="material-symbols-outlined mb-2 block text-brand-orange">storefront</span>
+                                    <span class="font-bold text-sm block">Pickup</span>
+                                    <span class="text-xs text-white/50">15-20 mins</span>
+                                </div>
+                            </label>
+                            <label class="flex-1 relative">
+                                <input type="radio" name="fulfillment" value="delivery" class="peer sr-only">
+                                <div class="cursor-pointer p-4 border border-white/20 rounded-lg text-center peer-checked:border-brand-orange peer-checked:bg-brand-orange/10 transition-all">
+                                    <span class="material-symbols-outlined mb-2 block text-brand-orange">moped</span>
+                                    <span class="font-bold text-sm block">Delivery</span>
+                                    <span class="text-xs text-white/50">45-60 mins</span>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="bg-surface-light border border-white/10 rounded-2xl p-6">
+                        <h2 class="text-brand-green font-bold uppercase tracking-widest text-sm mb-6">Payment</h2>
+                        <div class="space-y-4">
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60 uppercase tracking-wider">Card Number</label>
+                                <div class="relative">
+                                    <input required type="text" name="cardNumber" maxlength="19" class="w-full bg-surface-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors" placeholder="0000 0000 0000 0000">
+                                    <span class="material-symbols-outlined absolute left-3 top-3 text-white/40">credit_card</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-xs text-white/60 uppercase tracking-wider">Expiry</label>
+                                    <input required type="text" name="cardExpiry" placeholder="MM/YY" class="w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs text-white/60 uppercase tracking-wider">CVC</label>
+                                    <input required type="text" name="cardCvc" placeholder="123" maxlength="4" class="w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-colors">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <button type="submit" id="submit-order-btn" class="w-full bg-brand-green text-surface-darker font-bold py-4 px-6 rounded-lg uppercase tracking-wider hover:bg-white transition-colors flex justify-center items-center">
+                        <span id="btn-text">Place Order</span>
+                        <span id="btn-spinner" class="hidden material-symbols-outlined animate-spin ml-2">progress_activity</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="w-full lg:w-1/3">
+                <div class="bg-surface-light border border-white/10 rounded-2xl p-6 sticky top-28">
+                    <h2 class="text-brand-green font-bold uppercase tracking-widest text-sm mb-6">Order Summary</h2>
+                    <div id="checkout-items-list" class="space-y-4 mb-6 pb-6 border-b border-white/10 max-h-[40vh] overflow-y-auto pr-2"></div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm text-white/60">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-white/60">
+                            <span>Tax (8.5%)</span>
+                            <span id="checkout-tax">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold mt-2 pt-4 border-t border-white/10">
+                            <span>Total</span>
+                            <span id="checkout-total" class="text-brand-green">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="success-view" class="hidden flex-grow flex flex-col items-center justify-center py-20 text-center w-full">
+            <div class="h-24 w-24 bg-brand-green/20 rounded-full flex items-center justify-center mb-6 border border-brand-green/50">
+                <span class="material-symbols-outlined text-5xl text-brand-green">check_circle</span>
+            </div>
+            <h1 class="text-4xl font-noto-serif italic font-bold mb-4">Order Received</h1>
+            <p class="text-white/50 max-w-md mx-auto mb-8">The stage is set. Your order has been placed and is being prepared by our culinary team.</p>
+            <p class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-8" id="order-number-display">Order #---</p>
+            <button onclick="resetApp()" class="bg-surface-light border border-white/20 text-white font-bold py-3 px-8 rounded-lg uppercase tracking-wider text-sm hover:bg-white/10 transition-colors">
+                Return to Home
+            </button>
+        </div>
+
+        <div id="view-admin-login" class="view hidden max-w-md mx-auto mt-20 p-8 bg-surface-darker rounded-2xl border border-white/10">
+            <h2 class="text-3xl font-noto-serif font-bold text-brand-orange mb-6">Admin Portal</h2>
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold mb-2">Username</label>
+                    <input type="text" id="admin-username" required class="w-full bg-surface-light border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-1 focus:ring-brand-orange">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="admin-password" required class="w-full bg-surface-light border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-1 focus:ring-brand-orange">
+                </div>
+                <button type="submit" id="btn-admin-login" class="w-full bg-brand-orange text-surface-darker font-bold py-3 rounded-lg hover:bg-white transition-colors">
+                    Sign In
+                </button>
+                <p id="admin-login-error" class="text-red-500 text-sm hidden mt-2"></p>
+            </form>
+        </div>
+
+        <div id="view-admin-dashboard" class="view hidden max-w-4xl mx-auto mt-20 p-8 bg-surface-darker rounded-2xl border border-white/10">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-noto-serif font-bold text-brand-orange">Order Lookup</h2>
+                <button id="btn-admin-logout" class="text-sm border border-white/20 px-4 py-2 rounded-lg hover:bg-white/10 transition-colors">Logout</button>
+            </div>
+            
+            <form id="admin-lookup-form" class="flex gap-4 mb-8">
+                <input type="text" id="lookup-query" placeholder="Enter Phone Number or Order ID" required class="flex-1 bg-surface-light border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-1 focus:ring-brand-orange">
+                <button type="submit" class="bg-brand-orange text-surface-darker font-bold px-8 py-3 rounded-lg hover:bg-white transition-colors">Search</button>
+            </form>
+
+            <div id="lookup-results" class="bg-surface-light rounded-lg p-6 min-h-[200px] border border-white/5">
+                <p class="text-white/40 text-center mt-10">Search results will appear here.</p>
+            </div>
+        </div>
+
+        <div id="admin-login-view" class="hidden w-full transition-opacity duration-300">
+            <div class="max-w-3xl mx-auto bg-surface-light border border-white/10 rounded-3xl p-8">
+                <h1 class="text-3xl font-noto-serif italic font-bold mb-6 text-center">Order Search</h1>
+                
+                <form id="admin-search-form" class="flex flex-col sm:flex-row gap-4 mb-8">
+                    <input type="text" id="admin-search-query" 
+                        placeholder="Enter Phone Number" 
+                        class="flex-1 bg-surface-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-1 focus:ring-brand-orange" 
+                        required>
+                    <button type="submit" class="bg-brand-orange text-surface-darker font-bold px-8 py-3 rounded-lg uppercase tracking-wider text-sm hover:bg-white transition-colors">
+                        Search
+                    </button>
+                </form>
+
+                <div id="admin-search-results" class="min-h-[200px] bg-surface-dark border border-white/5 rounded-xl p-6">
+                    <p class="text-white/40 text-center mt-10">Search results will appear here...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#121212] py-16 mt-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="text-brand-orange font-black italic text-3xl mb-4 tracking-tighter">Cantina Moderno</div>
+                    <p class="font-plus-jakarta-sans text-sm text-white/50 max-w-xs mb-8 leading-relaxed">Experience the alchemy of modern Mexican cuisine. Every plate is a stage, every bite is a performance.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <h4 class="text-brand-green font-bold text-xs uppercase tracking-widest mb-6">Info</h4>
+                    <ul class="space-y-4 font-plus-jakarta-sans text-sm text-white/50">
+                        <li><a onclick="switchView('locations')" class="hover:text-brand-orange transition-colors cursor-pointer">Hours &amp; Location</a></li>
+                        <li><a class="hover:text-brand-orange transition-colors cursor-pointer">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-brand-green font-bold text-xs uppercase tracking-widest mb-6">Stay Updated</h4>
+                    <p class="font-plus-jakarta-sans text-sm text-white/40 mb-4">Join the stage for secret menu drops.</p>
+                    <div class="flex">
+                        <input class="bg-surface-light border border-white/10 text-white rounded-l-lg focus:ring-1 focus:ring-brand-orange focus:border-brand-orange px-4 py-2 w-full text-sm" placeholder="Email address" type="email" />
+                        <button class="bg-brand-orange text-surface-darker px-4 rounded-r-lg hover:bg-white transition-colors font-bold uppercase tracking-wider text-xs">
+                            Join
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-white/30 font-plus-jakarta-sans">
+                <p>&copy; 2026 Cantina Moderno. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" id="nav-admin" onclick="switchView('admin-login')" class="hover:text-brand-orange transition-colors cursor-pointer">Admin Login</a>
+                    <a class="hover:text-brand-orange transition-colors cursor-pointer">Instagram</a>
+                    <a class="hover:text-brand-orange transition-colors cursor-pointer">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.7/dist/amazon-cognito-identity.min.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
