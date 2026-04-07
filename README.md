@@ -51,14 +51,10 @@ The development of this application was managed through a combination of local a
 
 # Useful Websites
 
-{Make a list of websites that you found helpful in this project}
-
 - [AWS SDK for JavaScript Documentation](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html)
 - [awsacademy](https://aws.amazon.com/training/awsacademy/)
 
 # Future Work
-
-{Make a list of things that you need to fix, improve, and add in the future.}
 
 - Real-time Updates: Integrate a kitchen page or AWS SNS to allow the kitchen staff to see new orders appear instantly without manual refreshes.
 
@@ -67,7 +63,7 @@ The development of this application was managed through a combination of local a
 - Menu Table: Implement a menu table that holds the menu and prices. Allowing Admins to update menu for dynamic menu updates on the website
 
 # AI Disclosure. 
-AI including Claud, gemini, and google stitch were used as teachers, guides, and tools. These tools were instrumental in helping me navigate the complexities of the AWS ecosystem, providing the "why" behind serverless design patterns and guiding the integration between API Gateway, AWS Lambda, and DynamoDB.
+AI including Claude, gemini, and google stitch were used as teachers, guides, and tools. These tools were instrumental in helping me navigate the complexities of the AWS ecosystem, providing the "why" behind serverless design patterns and guiding the integration between API Gateway, AWS Lambda, and DynamoDB.
 
 This project is broken down as follows:
 
